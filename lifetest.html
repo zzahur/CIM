@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Life Test Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800&display=swap"><style>*{box-sizing:border-box;margin:0}:root{--navy:#071338;--deep:#0d1f55;--gold:#f0b429;--sky:#8fd0f7;--mute:#b9c6e6;--line:rgba(255,255,255,.16)}
+body{font:400 16px/1.45 "Nunito Sans","Avenir Next",Avenir,"Segoe UI",sans-serif;background:var(--navy);color:#fff;-webkit-font-smoothing:antialiased}
+header{padding:16px clamp(14px,2.4vw,24px) 10px}h1{font-size:clamp(22px,3vw,28px);line-height:1.15;letter-spacing:-.01em}header p{color:var(--mute);max-width:70ch;margin-top:4px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:14px;padding:0 clamp(14px,2.4vw,24px) 14px}
+.stage{min-width:0;display:grid;gap:10px;align-content:start}canvas{display:block;width:100%;background:#040b24;touch-action:none}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+aside{display:grid;gap:12px;align-content:start}.c label{display:flex;justify-content:space-between;gap:8px;font-size:15px}.c output{font-weight:700;color:var(--sky);white-space:nowrap}
+input[type=range]{width:100%;height:28px;accent-color:var(--gold);background:none}
+.btns{display:flex;flex-wrap:wrap;gap:8px}button,select{font-family:inherit;font-size:15px;font-weight:700;line-height:1.2;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.4);min-height:44px;padding:8px 14px;cursor:pointer}button:hover{background:rgba(255,255,255,.24)}button.go{background:var(--gold);color:#0c1733;border-color:var(--gold)}button[aria-pressed=true]{background:#dce8f7;color:#0c1733}select{width:100%;background:#0d1f55}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:32px}.chk input{width:20px;height:20px;accent-color:var(--gold)}
+dl.read{display:grid;grid-template-columns:1fr auto;gap:5px 12px;border-top:3px solid var(--gold);background:var(--deep);padding:11px 13px;font-size:15px}dt{color:var(--mute)}dd{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+details{margin:0 clamp(14px,2.4vw,24px) 18px;background:#fff;color:#0c1733}summary{padding:13px 18px;font-weight:700;cursor:pointer;font-size:17px;color:#102a6e}details>div{padding:0 18px 16px;max-width:76ch}details p{margin:8px 0}details ol{padding-left:22px}details li{margin:6px 0}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+.wide{padding:0 clamp(14px,2.4vw,24px) 14px}.box4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.box4 div{background:var(--deep);padding:10px 12px;font-size:15px;color:var(--mute)}.box4 b{display:block;font-size:26px;line-height:1.15;color:#fff}.box4 .bad b{color:#ff8f7a}.box4 .ok b{color:#7fe0b0}
+textarea{width:100%;background:#040b24;color:#fff;border:1px solid rgba(255,255,255,.4);padding:12px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical}.msg{font-size:15px;line-height:1.45;padding:10px 12px;background:var(--deep);border-top:3px solid var(--gold)}.msg p{margin:3px 0}.warn{color:#ffb3a5}.good{color:#7fe0b0}
+@media(max-width:560px){.box4{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body>
+<header><h1>Life Test Lab</h1><p>A printed hinge carries 10 newtons in real use. Find out how long it lasts without waiting years.</p></header>
+<main><div class="stage"><canvas id="a"></canvas><div id="msg" class="msg" aria-live="polite"></div></div><aside><div class="btns" id="btns"></div><div id="ctl" style="display:grid;gap:8px"></div><dl class="read" id="read" aria-live="off"></dl></aside></main>
+<details><summary>How it works, and what to try</summary><div><p>Each dot is one hinge, cycled until it failed. The gold line is a power law through your medians: life = C ÷ load<sup>n</sup>. It is straight here because both axes count in powers of ten.</p>
+<ol><li>Test at 10 N first. How long would that take at 40 cycles a minute?</li><li>Test five hinges at 30 N and five at 45 N. Read the predicted life at 10 N.</li><li>Test at 60 N. The hinges fail a different way. Why must you throw that data out?</li><li>Start over and test only one hinge at each load. Do it three times. How much does the answer jump around?</li></ol></div></details>
+<script>
+const $=s=>document.querySelector(s),P={},cv={};let paused=false;
+const C={blue:'#6ea0ff',sky:'#8fd0f7',gold:'#f0b429',white:'#fff',mute:'#b9c6e6',line:'rgba(255,255,255,.18)',red:'#ff8f7a',green:'#7fe0b0'};
+const sig=(x,n=3)=>{if(!isFinite(x))return x>0?'∞':'-';if(x===0)return'0';const a=Math.abs(x);return a>=1e5||a<1e-3?x.toExponential(n-1).replace(/e([+-]\d+)/,(m,e)=>' × 10'+String(+e).replace(/[-\d]/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]||'⁻')):(+x.toPrecision(n)).toString()};
+/* a slider: id, name, min, max, step, start value, unit */
+function slider(id,name,min,max,step,val,unit,on){const d=document.createElement('div');d.className='c';d.innerHTML=`<label for="${id}">${name}<output id="o_${id}"></output></label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}">`;$('#ctl').append(d);const i=d.querySelector('input'),f=q=>{P[id]=+i.value;d.querySelector('output').textContent=(+(+i.value).toPrecision(4))+(unit?(/^[°%]/.test(unit)?'':' ')+unit:'');if(q)(on||changed)(id)};i.oninput=()=>f(1);f(0);return i}
+const setv=(id,v)=>{const i=$('#'+id);i.value=v;P[id]=+i.value;const o=$('#o_'+id);o.textContent=o.textContent.replace(/^[-\d.]+/,+(+i.value).toPrecision(4))};
+function check(id,name,val,on){const l=document.createElement('label');l.className='chk';l.innerHTML=`<input type="checkbox" id="${id}"${val?' checked':''}>${name}`;$('#ctl').append(l);P[id]=!!val;l.firstChild.onchange=e=>{P[id]=e.target.checked;(on||changed)(id)}}
+function choose(id,name,opts,on){const d=document.createElement('div');d.className='c';d.innerHTML=`<label for="${id}">${name}</label><select id="${id}">${opts.map((o,i)=>`<option value="${i}">${o}</option>`)}</select>`;$('#ctl').append(d);P[id]=0;d.querySelector('select').onchange=e=>{P[id]=+e.target.value;(on||changed)(id)}}
+function button(t,f,go){let b=$('#btns');const e=document.createElement('button');e.textContent=t;if(go)e.className='go';e.onclick=()=>f(e);b.append(e);return e}
+function readout(o){$('#read').innerHTML=Object.entries(o).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}
+/* a canvas that stays sharp: g.w and g.h are in page pixels */
+function canvas(id,ratio,label){const c=$('#'+id);c.setAttribute('role','img');c.setAttribute('aria-label',label);const g=c.getContext('2d');cv[id]=g;g.fit=()=>{const w=c.clientWidth,h=Math.round(Math.max(150,w*ratio)),k=Math.min(2,devicePixelRatio||1);c.style.height=h+'px';if(c.width!==Math.round(w*k)||c.height!==Math.round(h*k)){c.width=Math.round(w*k);c.height=Math.round(h*k)}g.setTransform(k,0,0,k,0,0);g.w=w;g.h=h};g.fit();return g}
+const clear=g=>{g.clearRect(0,0,g.w,g.h);g.lineJoin='round';g.lineCap='round'};
+const line=(g,p,c,w=2,d)=>{g.beginPath();p.forEach((q,i)=>i&&q?g.lineTo(q[0],q[1]):q&&g.moveTo(q[0],q[1]));g.strokeStyle=c;g.lineWidth=w;g.setLineDash(d||[]);g.stroke();g.setLineDash([])};
+const dot=(g,x,y,r,c)=>{g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill()};
+const text=(g,t,x,y,c=C.white,a='left',s=14,b='')=>{g.font=`${b} ${s}px "Nunito Sans","Avenir Next",sans-serif`;g.textAlign=a;g.fillStyle=c;g.fillText(t,x,y)};
+function arrow(g,x,y,dx,dy,c,w=2.5){const L=Math.hypot(dx,dy);if(L<3)return;const a=Math.atan2(dy,dx),h=Math.min(11,L*.5);line(g,[[x,y],[x+dx*(1-h/L*.7),y+dy*(1-h/L*.7)]],c,w);g.beginPath();g.moveTo(x+dx,y+dy);for(const s of[-.42,.42])g.lineTo(x+dx-h*Math.cos(a+s),y+dy-h*Math.sin(a+s));g.closePath();g.fillStyle=c;g.fill()}
+const nice=r=>{const p=10**Math.floor(Math.log10(r)),m=r/p;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*p};
+/* a graph. s = [{p:[[x,y]..],c,w,d,n}], o = {x0,x1,y0,y1,xl,yl} */
+function plot(g,s,o){clear(g);const L=50,B=34,T=26,R=12,W=g.w-L-R,H=g.h-T-B,X=x=>L+(x-o.x0)/(o.x1-o.x0)*W,Y=y=>T+H-(y-o.y0)/(o.y1-o.y0)*H;
+const tk=(a,b,n)=>{const q=nice((b-a)/n),r=[];for(let v=Math.ceil(a/q-1e-9)*q;v<=b+q*1e-6;v+=q)r.push(Math.abs(v)<q*1e-6?0:v);return r};
+for(const v of tk(o.x0,o.x1,Math.max(3,W/80))){line(g,[[X(v),T],[X(v),T+H]],v===0?'rgba(255,255,255,.45)':C.line,1);text(g,sig(v),X(v),T+H+16,C.mute,'center',13)}
+for(const v of tk(o.y0,o.y1,4)){line(g,[[L,Y(v)],[L+W,Y(v)]],v===0?'rgba(255,255,255,.45)':C.line,1);text(g,sig(v),L-6,Y(v)+4,C.mute,'right',13)}
+text(g,o.xl,L+W,g.h-3,C.white,'right',14);text(g,o.yl,8,16,C.white,'left',14);
+g.save();g.beginPath();g.rect(L,T-2,W+2,H+4);g.clip();for(const q of s)if(q.p.length)line(g,q.p.map(p=>p&&[X(p[0]),Y(p[1])]),q.c,q.w||2.2,q.d);g.restore();
+let x=g.w-R;for(const q of s.slice().reverse())if(q.n){text(g,q.n,x,16,q.c,'right',14,'700');x-=g.measureText(q.n).width+14}return{X,Y}}
+/* RK4 for y' = f(t, y) with y an array */
+const rk4=(f,t,y,h)=>{const a=f(t,y),b=f(t+h/2,y.map((v,i)=>v+h/2*a[i])),c=f(t+h/2,y.map((v,i)=>v+h/2*b[i])),d=f(t+h,y.map((v,i)=>v+h*c[i]));return y.map((v,i)=>v+h/6*(a[i]+2*b[i]+2*c[i]+d[i]))};
+const span=(a,p=.08)=>{let l=Infinity,h=-Infinity;for(const v of a)if(isFinite(v)){if(v<l)l=v;if(v>h)h=v}if(!isFinite(l)||l===h){l=(isFinite(l)?l:0)-1;h=l+2}const d=(h-l)*p;return[l-d,h+d]};
+
+
+const g=canvas('a',.58,'Cycles to failure against load, with a line fitted through the medians');let data=[],seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+slider('F','Test load',10,65,5,30,'N');slider('n','Hinges in each test',1,10,1,5,'');slider('u','Uses in a day',1,60,1,10,'');
+const life=F=>36500/Math.pow(F/10,3.4);button('Test to failure',()=>{for(let i=0;i<P.n;i++){const w=Math.pow(-Math.log(1-rnd())/Math.LN2,1/3.2),snap=P.F>50;data.push({F:P.F,N:Math.max(1,Math.round(snap?life(P.F)*.12*w:life(P.F)*w)),snap})}changed()},1);button('Start over',()=>{data=[];changed()});
+const med=a=>{a=a.slice().sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+function changed(){g.fit();const by={};for(const d of data)if(!d.snap)(by[d.F]=by[d.F]||[]).push(d.N);const pts=Object.entries(by).map(([F,a])=>[+F,med(a)]);let fit=null;if(pts.length>1){const x=pts.map(p=>Math.log10(p[0])),y=pts.map(p=>Math.log10(p[1])),k=x.length,mx=x.reduce((a,b)=>a+b)/k,my=y.reduce((a,b)=>a+b)/k,b=x.reduce((s,v,i)=>s+(v-mx)*(y[i]-my),0)/x.reduce((s,v)=>s+(v-mx)**2,0);fit={n:-b,at:F=>10**(my+b*(Math.log10(F)-mx))}}
+clear(g);const L=70,R=18,T=30,B=46,X=F=>L+(Math.log10(F)-Math.log10(8))/(Math.log10(75)-Math.log10(8))*(g.w-L-R),Y=N=>T+(6-Math.log10(N))/5.3*(g.h-T-B);
+for(const F of[10,20,30,40,50,60]){line(g,[[X(F),T],[X(F),g.h-B]],F===10?'rgba(143,208,247,.6)':C.line,F===10?2:1);text(g,F,X(F),g.h-B+18,C.mute,'center',14)}for(let e=1;e<=6;e++){line(g,[[L,Y(10**e)],[g.w-R,Y(10**e)]],C.line,1);text(g,(10**e).toLocaleString(),L-8,Y(10**e)+5,C.mute,'right',14)}
+text(g,'Load (N)',g.w-R,g.h-8,C.white,'right',15);text(g,'Cycles to failure',8,18,C.white,'left',15);text(g,'Real use',X(10)+8,T+18,C.sky,'left',15,'700');
+if(fit){const a=[8,72].map(F=>[X(F),Y(Math.max(5,fit.at(F)))]);line(g,a,C.gold,3);dot(g,X(10),Y(fit.at(10)),8,C.gold)}
+for(const d of data){if(d.snap){const x=X(d.F),y=Y(Math.max(5,d.N));line(g,[[x-6,y-6],[x+6,y+6]],C.red,3);line(g,[[x-6,y+6],[x+6,y-6]],C.red,3)}else dot(g,X(d.F),Y(d.N),5,'rgba(255,255,255,.85)')}for(const p of pts)line(g,[[X(p[0])-13,Y(p[1])],[X(p[0])+13,Y(p[1])]],C.gold,4);
+const snap=data.some(d=>d.snap),here=data.filter(d=>d.F===P.F&&!d.snap).map(d=>d.N),yr=N=>{const d=N/P.u;return d>=365?(d/365).toFixed(1)+' years':Math.round(d)+' days'};
+$('#msg').innerHTML=(!data.length?'<p>Pick a load and press Test to failure.</p>':'')+(fit?`<p><strong>Predicted median life at 10 N: ${(+fit.at(10).toPrecision(3)).toLocaleString()} cycles, or ${yr(fit.at(10))} at ${P.u} uses a day.</strong></p>`:data.length&&pts.length?'<p>Test at a second load to draw the line.</p>':'')+(snap?'<p class="warn">Red X: the pin snapped. In real use the hinge cracks slowly from bending. This is a different failure mode, so it is not used in the line.</p>':'')+(here.length&&P.F===10?`<p>At 40 cycles a minute, one hinge at 10 N keeps the rig busy for about ${(med(here)/40/60).toFixed(0)} hours.</p>`:'');
+readout({'Hinges tested':data.length,['Median at '+P.F+' N']:here.length?Math.round(med(here)).toLocaleString():'-','Rig time, all tests':(data.reduce((s,d)=>s+d.N,0)/2400).toFixed(1)+' h','Slope n':fit?fit.n.toFixed(1):'-'})}
+addEventListener('resize',changed);changed();
+let last=0;const fit=()=>{const h=Math.ceil(document.body.getBoundingClientRect().height);if(h!==last&&parent!==window){last=h;parent.postMessage(JSON.stringify({subject:'lti.frameResize',height:h}),'*')}};new ResizeObserver(fit).observe(document.body);
+</script></body></html>

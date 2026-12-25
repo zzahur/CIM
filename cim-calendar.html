@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CIM: This Week</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{--navy:#071338;--deep:#102a6e;--blue:#1f4fbf;--sky:#8fd0f7;--gold:#e0a514;--ink:#0c1733;--mute:#4c5876;--line:#d3dbe9}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:"Nunito Sans","Avenir Next",Avenir,"Segoe UI",sans-serif;color:var(--ink);background:var(--navy) url(data:image/jpeg;base64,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) center top/cover no-repeat;-webkit-font-smoothing:antialiased}
+.wrap{min-height:100%;padding:clamp(16px,2.6vw,26px);display:flex;flex-direction:column;gap:18px;background:linear-gradient(165deg,rgba(7,19,56,.93),rgba(16,42,110,.8) 70%,rgba(31,79,191,.6))}
+header{display:flex;align-items:flex-end;gap:12px clamp(14px,2.6vw,28px);flex-wrap:wrap;color:#fff}
+h1{font-size:clamp(25px,3.4vw,34px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.dates{font-size:clamp(15px,1.8vw,17px);color:#dbe6fb;margin-top:5px}
+.next{display:flex;gap:clamp(14px,2.4vw,26px);margin-left:auto}
+.next div{font-size:14px;color:#dbe6fb}
+.next b{display:block;font-size:clamp(15px,1.8vw,17px);white-space:nowrap;color:#fff;font-weight:700}
+nav{display:flex;gap:8px}
+button{font:700 16px/1 inherit;font-family:inherit;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.45);height:44px;min-width:44px;padding:0 14px;cursor:pointer;transition:background .2s}.pick button{transition:none}
+button:hover:not(:disabled){background:rgba(255,255,255,.3)}
+button:disabled{opacity:.5;cursor:default}
+button svg{display:block;margin:auto}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.track{display:grid;grid-auto-flow:column;--g:clamp(6px,1.15vw,12px);grid-auto-columns:calc((100% - 4*var(--g))/5);gap:var(--g);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:14px 4px 6px;margin:-8px -4px 0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.5) transparent}
+.card{scroll-snap-align:start;min-width:0;--p:clamp(9px,1.5vw,16px);background:#fff;display:flex;flex-direction:column;min-height:290px;transition:transform .25s}
+.card:hover{transform:translateY(-4px)}
+.top{display:flex;align-items:flex-start;flex-wrap:wrap;gap:4px 6px;padding:var(--p) var(--p) 0}
+.dow{font-weight:800;font-size:clamp(15px,1.7vw,17px)}
+.dt{display:block;font-size:clamp(13.5px,1.5vw,15px);white-space:nowrap;color:var(--mute);font-weight:400;margin-top:1px}
+.tag{margin-left:auto;font-weight:800;font-size:13px;line-height:1.4;padding:2px clamp(6px,.9vw,9px);background:#dce8f7;color:var(--deep)}
+.tag.Test,.tag.Final{background:var(--gold);color:var(--ink)}
+.tag.Quiz{background:var(--sky);color:var(--ink)}
+.tag.Lab,.tag.Build{background:var(--deep);color:#fff}
+.tag.Today{background:#fff;color:var(--deep)}
+.body{flex:1;padding:10px var(--p) var(--p)}
+.note{font-size:14px;font-weight:700;color:var(--blue);margin-bottom:5px}
+h2{font-size:clamp(15px,1.8vw,18px);hyphens:auto;line-height:1.26;font-weight:800;letter-spacing:-.005em;overflow-wrap:anywhere}
+h2+h2{margin-top:9px;padding-top:9px;border-top:1px solid var(--line);font-size:clamp(14.5px,1.6vw,16px);font-weight:700}
+.obj{font-size:clamp(14px,1.5vw,15px);line-height:1.42;color:#33405f;margin-top:10px}
+.res{margin-top:10px;font-size:clamp(14px,1.5vw,15px)}
+.hw{background:#e4edfa;padding:11px var(--p) 13px;font-size:clamp(14px,1.5vw,15px);line-height:1.4;overflow-wrap:anywhere}
+.hw b{display:block;font-size:14px;font-weight:800;color:var(--deep);margin-bottom:2px}
+.hw.none{background:transparent;color:var(--mute);border-top:1px solid var(--line)}
+a{color:var(--blue);font-weight:700;text-underline-offset:2px}
+.off{background:rgba(214,225,244,.8)}
+.off h2{color:#3d4a68;font-weight:700}
+.now{background:var(--blue);color:#fff;transform:translateY(-10px);box-shadow:0 14px 30px rgba(3,9,30,.45)}
+.now:hover{transform:translateY(-12px)}
+.now .dt,.now .obj{color:#e4ecfd}.now .note{color:#d3eaff}.now h2{color:#fff}.now h2+h2{border-color:rgba(255,255,255,.25)}
+.now .hw{background:var(--gold);color:var(--ink)}.now .hw b{color:var(--ink)}.now .hw.none{background:transparent;color:#e4ecfd;border-color:rgba(255,255,255,.25)}
+.now .res a,.now .body a{color:#fff}.now .hw a{color:#0b2461}
+.now .tag.Lab,.now .tag.Build{background:var(--sky);color:var(--ink)}
+.track:has(.msg){display:block}.msg{color:#fff;font-size:17px;line-height:1.5;padding:30px 0;max-width:46ch}.msg a{color:var(--sky)}
+@keyframes in{from{opacity:0;transform:translateX(var(--d,0))}to{opacity:1;transform:none}}
+.slide .card{animation:in .38s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i)*35ms)}
+.slide .now{animation:none}
+.pick{display:none}.short{display:none}
+@media(max-width:880px){.long{display:none}.short{display:inline}}
+/* phones: whole cards only, with day buttons to jump between them */
+@media(max-width:640px){header{align-items:center}.next{order:3;width:100%;margin-left:0}nav{margin-left:auto}#today{display:none}.track{grid-auto-columns:calc((100% - var(--g))/2);--g:10px}.card{--p:14px}h2{font-size:17px}.obj,.res,.hw{font-size:15px}
+.pick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.pick button{padding:5px 0;height:auto;min-height:46px;min-width:0;font-size:15px;line-height:1.25}.pick small{display:block;font-size:13px;font-weight:400}.pick button[aria-pressed=true]{background:#fff;color:var(--deep)}.pick .t{border-color:var(--gold);border-width:2px}}
+@media(max-width:480px){.track{grid-auto-columns:100%}.long{display:inline}.short{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.due{margin:0 var(--p) 12px;padding:7px 10px;background:#fbeec8;font-size:clamp(14px,1.5vw,15px);line-height:1.35}.due b{font-weight:800}
+.res a,.res span{display:block;margin-top:5px;line-height:1.3}.res span{color:#33405f}.now .res span{color:#e4ecfd}.now .due{background:#fff;color:var(--ink)}
+.tag.Exam{background:var(--gold);color:var(--ink)}
+</style>
+<script src="cim-settings.js"></script>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div aria-live="polite"><h1 id="title">This week</h1><p class="dates" id="dates">&nbsp;</p></div>
+  <div class="next" id="next"></div>
+  <nav aria-label="Change week">
+   <button id="prev" aria-label="Previous week"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11.5 3 5.5 9l6 6"/></svg></button>
+   <button id="today">This week</button>
+   <button id="fwd" aria-label="Next week"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6.5 3 6 6-6 6"/></svg></button>
+  </nav>
+ </header>
+ <div class="pick" id="pick" role="group" aria-label="Choose a day"></div>
+ <main class="track" id="track" tabindex="0" aria-label="Class days"></main>
+</div>
+<script>
+/* The Google Sheet link lives in cim-settings.js.
+   TABS are the names of the calendar tabs, exactly as they appear in the Sheet. */
+const SHEET = (String(window.CIM_SHEET || '').match(/\/d\/([\w-]{20,})/) || [])[1] || '';
+const TABS = ['CIM Fall Calendar', 'CIM Spring Calendar'];
+const REFRESH_MINUTES = 5;
+/* A saved copy from December 25, 2026. It shows only when the Sheet can't be reached.
+   Order: date, schedule, classwork, homework, turn in, due, resources, extra practice, objective */
+const SAVED = [
+[[2026, 7, 10], "", "Unit 1: Welcome, Origami Balloon Icebreaker (1.1.0)", "Sign the syllabus, Syllabus Quiz", "Canvas", "", "PLTW: https://my.pltw.org/", "", "Find the best order of steps for a product."],
+[[2026, 7, 11], "", "Mass Production Challenge, Log In to PLTW", "", "", "", "PLTW: https://my.pltw.org/", "", "Compare one-person work with an assembly line."],
+[[2026, 7, 12], "Late Start", "History of Manufacturing (1.1.1)", "Vocab Factory: Set 1", "", "", "Video: Toyota and lean manufacturing: https://www.youtube.com/watch?v=9K0nU-uKTy4\nVocab Factory game: https://zzahur.github.io/CIM/cim-vocab.html", "", "Explain how each big change made the next one possible."],
+[[2026, 7, 13], "", "Right to Repair Teardown, Day 1", "", "", "Syllabus Quiz / Signed syllabus", "", "", "Take a product apart without losing a screw."],
+[[2026, 7, 14], "", "Right to Repair Teardown, Day 2: Rebuild", "Teardown slides", "Canvas", "", "", "", "Name how each part was made."],
+[[2026, 7, 17], "", "Enterprise Wheel (1.1.2), Lean and Kaizen", "Vocab Factory: Set 2", "", "", "Video: How just-in-time works: https://www.youtube.com/watch?v=vsPpX4N2VAI\nVocab Factory game: https://zzahur.github.io/CIM/cim-vocab.html", "", "Find waste in a process."],
+[[2026, 7, 18], "", "Manufacturing Minute: Pick a Topic (1.1.3)", "", "", "Right to Repair Teardown", "Video: Inside China’s dark factories: https://www.youtube.com/watch?v=ftY-MH5mdbw\nVideo: Humanoid robots at BMW: https://www.youtube.com/watch?v=RxMJ_Jzz8_o", "", "Research one technology that is changing factories now."],
+[[2026, 7, 19], "Late Start", "Manufacturing Minute: Build Your Slides", "Finish slides", "Canvas", "", "", "", "Explain a topic in two slides and one minute."],
+[[2026, 7, 20], "", "Manufacturing Minute Talks, Day 1", "", "", "Manufacturing Minute slides", "", "", "Speak clearly and answer one question."],
+[[2026, 7, 21], "Shortened Day", "Manufacturing Minute Talks, Day 2 / Word Check 1", "", "", "", "", "", "Use this week's words."],
+[[2026, 7, 24], "", "1.1 Quiz / Flowcharts (1.2.1)", "Flowchart Check", "Canvas", "", "", "", "Draw a process with decisions and loops."],
+[[2026, 7, 25], "", "Inputs and Outputs: Build the Test Bed (1.2.2)", "Vocab Factory: Set 3", "", "Flowchart Check", "Vocab Factory game: https://zzahur.github.io/CIM/cim-vocab.html", "", "Sort devices into inputs and outputs."],
+[[2026, 7, 26], "Late Start", "Finish the Test Bed (1.2.2)", "", "", "", "", "", "Wire sensors and motors to the right ports."],
+[[2026, 7, 27], "", "Test the Test Bed (1.2.2)", "", "", "", "", "", "Check every device before you code."],
+[[2026, 7, 28], "", "Intro to VEXcode V5 (1.2.3)", "", "", "", "VEXcode V5: https://codev5.vex.com", "", "Move from a flowchart to a program."],
+[[2026, 7, 31], "", "Basic Programming (1.2.3)", "VEXcode Block Coding", "Canvas", "", "VEXcode V5: https://codev5.vex.com", "", "Sequence moves and stop on a switch."],
+[[2026, 8, 1], "", "Loops and Sensors (1.2.4)", "", "", "", "", "", "Repeat steps with a loop."],
+[[2026, 8, 2], "Late Start", "If-Then-Else (1.2.5)", "", "", "", "", "", "Make a robot choose."],
+[[2026, 8, 3], "", "VEXcode Work Day / Word Check 2", "", "", "VEXcode Block Coding", "", "", "Debug one change at a time."],
+[[2026, 8, 4], "No School: Admissions Day", "", "", "", "", "", "", ""],
+[[2026, 8, 7], "No School: Labor Day", "", "", "", "", "", "", ""],
+[[2026, 8, 8], "", "Programming Challenge (1.2.6)", "", "", "", "", "", "Combine loops and decisions."],
+[[2026, 8, 9], "Late Start", "Programming Challenge (1.2.7)", "", "", "", "", "", "Use feedback to control a motor."],
+[[2026, 8, 10], "", "Programming Challenge (1.2.8)", "Study for quiz", "", "", "", "", "Plan, code and test a full task."],
+[[2026, 8, 11], "", "1.2 Quiz / Robot Chassis 101", "", "", "", "", "", "Compare drive trains for speed and torque."],
+[[2026, 8, 14], "", "AGV Challenge: Plan and Sketch", "", "", "", "", "", "Turn a delivery job into requirements."],
+[[2026, 8, 15], "", "AGV Challenge: Build, Day 1", "", "", "", "", "", "Build a frame that stays square."],
+[[2026, 8, 16], "Late Start", "AGV Challenge: Build, Day 2", "", "", "", "", "", "Mount sensors where they can see."],
+[[2026, 8, 17], "", "AGV Challenge: Code, Day 1", "", "", "", "", "", "Test one behavior at a time."],
+[[2026, 8, 18], "", "AGV Challenge: Code, Day 2", "", "", "", "", "", "Fix the most common failure first."],
+[[2026, 8, 21], "No School: Floating Holiday", "", "", "", "", "", "", ""],
+[[2026, 8, 22], "", "AGV Challenge: Practice Runs", "", "", "", "", "", "Record each run."],
+[[2026, 8, 23], "Late Start", "AGV Challenge: Practice Runs", "", "", "", "", "", "Raise the success rate."],
+[[2026, 8, 24], "", "AGV Challenge Day", "", "", "AGV Challenge", "", "", "Deliver the load with no hands."],
+[[2026, 8, 25], "", "AGV Retries and Cleanup / Word Check 3", "", "", "", "", "", ""],
+[[2026, 8, 28], "", "Cost of Manufacturing (1.3)", "Vocab Factory: Set 4", "", "", "Vocab Factory game: https://zzahur.github.io/CIM/cim-vocab.html", "", "Tell fixed costs from variable costs."],
+[[2026, 8, 29], "", "Break-Even and Bottlenecks (1.3)", "", "", "", "", "", "Find the units you must sell to cover costs."],
+[[2026, 8, 30], "Late Start", "Optimize a Transfer System (1.3)", "Study for quiz", "", "", "", "", "Lower the cost of each good unit."],
+[[2026, 9, 1], "", "1.3 Quiz / Unit Review", "", "", "", "Vocab Factory game: https://zzahur.github.io/CIM/cim-vocab.html", "", ""],
+[[2026, 9, 2], "", "Word Check 4 / Unit Review", "Study for test", "", "", "Vocab Factory game: https://zzahur.github.io/CIM/cim-vocab.html", "", ""],
+[[2026, 9, 5], "", "Unit 1 Test", "", "", "", "", "", "20 questions in Canvas."],
+[[2026, 9, 6], "", "Unit 2: Bad Designs, Part 1 (2.1.1)", "Vocab Factory: Set 5", "", "", "Vocab Factory game: https://zzahur.github.io/CIM/cim-vocab.html", "", "Spot flaws in everyday products."],
+[[2026, 9, 7], "Late Start", "Bad Designs, Part 2 (2.1.1)", "Design Flaw Autopsy", "Canvas", "", "", "", "Link a flaw to safety, cost and ethics."],
+[[2026, 9, 8], "", "Mass Properties (2.1.2)", "", "", "", "", "", "Find volume, mass and surface area."],
+[[2026, 9, 9], "", "CAD Basics in Fusion", "", "", "Design Flaw Autopsy", "", "", "Draw a fully constrained sketch."],
+[[2026, 9, 12], "", "CAD Brick, Day 1", "", "", "", "", "", "Model to exact dimensions."],
+[[2026, 9, 13], "", "CAD Brick, Day 2", "", "", "", "", "", "Use patterns and shell."],
+[[2026, 9, 14], "Late Start", "CAD Brick, Day 3", "CAD Brick Check", "Canvas", "", "", "", "Prove the model with its mass."],
+[[2026, 9, 15], "", "Mass Properties, Activity 1 (2.1.2)", "", "", "CAD Brick Check", "", "", "Turn mass into material cost."],
+[[2026, 9, 16], "", "Mass Properties, Activity 2 (2.1.2) / Word Check 5", "", "", "", "", "", "Find the cost of the chips."],
+[[2026, 9, 19], "", "Mass Properties, Activity 3 (2.1.2)", "", "", "", "", "", "Turn surface area into gallons of paint."],
+[[2026, 9, 20], "", "Mass Properties, Activity 4 (2.1.2)", "Finish 2.1.2 report", "Canvas", "", "", "", "Choose a better process for each part."],
+[[2026, 9, 21], "Late Start", "Ethics Under Pressure (2.1.3)", "Write your decision", "Canvas", "", "", "", "Defend a material choice when the rules change."],
+[[2026, 9, 22], "", "2.1 Quiz / The First Engineers", "", "", "2.1.2 Mass Properties Report / Ethics Under Pressure", "Video: The First Engineers: https://www.youtube.com/watch?v=ccZlECnw33c", "", ""],
+[[2026, 9, 23], "", "How We Make Things (2.2.1)", "Vocab Factory: Set 6", "", "", "Vocab Factory game: https://zzahur.github.io/CIM/cim-vocab.html", "", "Match a part to its process."],
+[[2026, 9, 26], "", "How We Make Things (2.2.1)", "", "", "", "", "", "Sort processes: cut, form, cast, join, add."],
+[[2026, 9, 27], "", "Choose the Process, Part 1 (2.2.2)", "", "", "", "", "", "Read clues on real parts."],
+[[2026, 9, 28], "Late Start", "Choose the Process, Part 2 (2.2.2) / Word Check 6", "", "", "", "", "", "Pick a process by quantity and cost."],
+[[2026, 9, 29], "", "3D Printing: Filament, Resin and Powder", "Vocab Factory: Set 7", "", "", "Video: Four kinds of 3D printing: https://www.youtube.com/watch?v=S-w08ZdVSkg\nVideo: FDM, SLA and SLS compared: https://www.youtube.com/watch?v=AmRekdcrVTk\nVocab Factory game: https://zzahur.github.io/CIM/cim-vocab.html", "", "Choose a printing method for a job."],
+[[2026, 9, 30], "", "Slicer Studio, Set Up the Print Lab", "", "", "", "", "", "Predict what each setting does."],
+[[2026, 10, 2], "", "Print Lab: Same Bar, Five Settings", "Finish Print Lab", "Canvas", "", "", "", "Measure how orientation changes strength."],
+[[2026, 10, 3], "", "2.2 Quiz / Fix-It Project Launch", "", "", "Print Lab", "", "", "Find a problem worth solving."],
+[[2026, 10, 4], "Late Start", "Fix-It: Three Concepts", "", "", "", "", "", "Draw three ideas that are truly different."],
+[[2026, 10, 5], "", "Fix-It: Three Concepts", "Pitch slides", "Canvas", "", "", "", "Choose with evidence, not a favorite."],
+[[2026, 10, 6], "", "Fix-It 1: The Pitch / Word Check 7", "", "", "Fix-It 1: The Pitch", "", "", "Is this problem worth solving?"],
+[[2026, 10, 9], "", "Fix-It: CAD Day", "", "", "", "", "", "Model one concept."],
+[[2026, 10, 10], "", "Fix-It: CAD Day", "", "", "", "", "", "Design for printing with few supports."],
+[[2026, 10, 11], "No School: Veterans’ Day", "", "", "", "", "", "", ""],
+[[2026, 10, 12], "", "Fix-It: Drawings", "", "", "", "", "", "Make a drawing someone else could build from."],
+[[2026, 10, 13], "", "Fix-It: Slicer Day", "Finish the design package", "Canvas", "", "", "", "Choose settings and defend them."],
+[[2026, 10, 16], "", "Fix-It 2: Design Review", "", "", "Fix-It 2: Design Review", "", "", "Is it ready to print?"],
+[[2026, 10, 17], "", "Fix-It 2: Design Review, Start Printing", "", "", "", "", "", "Fix the redlines first."],
+[[2026, 10, 18], "Late Start", "How Long Will It Last? Accelerated Life Testing", "Vocab Factory: Set 8", "", "", "Video: HALT and HASS testing: https://www.youtube.com/watch?v=DzZymWhJC5o\nVideo: Accelerated life testing: https://www.youtube.com/watch?v=ehOewqHTZKY\nVocab Factory game: https://zzahur.github.io/CIM/cim-vocab.html", "", "Tell a limit test from a life test."],
+[[2026, 10, 19], "", "Life Test Lab", "", "", "", "", "", "Estimate real life from fast tests."],
+[[2026, 10, 20], "", "Post-Processing", "", "", "", "", "", "Clean, fit and assemble."],
+[[2026, 10, 23], "No School: Thanksgiving Break", "", "", "", "", "", "", ""],
+[[2026, 10, 24], "No School: Thanksgiving Break", "", "", "", "", "", "", ""],
+[[2026, 10, 25], "No School: Thanksgiving Break", "", "", "", "", "", "", ""],
+[[2026, 10, 26], "No School: Thanksgiving Break", "", "", "", "", "", "", ""],
+[[2026, 10, 27], "No School: Thanksgiving Break", "", "", "", "", "", "", ""],
+[[2026, 10, 30], "", "Post-Processing, Test Rig Ideas", "", "", "", "", "", "Plan a test before you need it."],
+[[2026, 11, 1], "", "Fix-It 3: MVP Demo", "", "", "Fix-It 3: MVP Demo", "", "", "Does it work?"],
+[[2026, 11, 2], "Late Start", "Fix-It: Build the Test Rig", "Test plan", "", "", "Video: Faster durability tests: https://www.youtube.com/watch?v=VBzs1leUip4", "", "Speed up the wear without changing how it fails."],
+[[2026, 11, 3], "", "Fix-It: Life Test, Day 1", "", "", "", "", "", "Cycle to failure and count."],
+[[2026, 11, 4], "", "Fix-It: Life Test, Day 2", "", "", "", "", "", "Record every failure with a photo."],
+[[2026, 11, 7], "", "Fix-It: Life Test, Day 3 / Word Check 8", "Finish data sheet", "Canvas", "", "", "", "Find the median life."],
+[[2026, 11, 8], "", "Fix-It: Analyze the Data", "", "", "Fix-It 4: Life Test Data", "", "", "Turn cycles into months of use."],
+[[2026, 11, 9], "Late Start", "3D Printing and Life Testing Quiz / Build the Test Report", "Test report", "Canvas", "", "", "", ""],
+[[2026, 11, 10], "", "Unit 2 Review", "Study for test", "", "", "Vocab Factory game: https://zzahur.github.io/CIM/cim-vocab.html", "", ""],
+[[2026, 11, 11], "", "Unit 2 Test", "", "", "", "", "", "20 questions in Canvas."],
+[[2026, 11, 14], "", "Fix-It 5: Test Report Talks, Day 1", "", "", "Fix-It 5: Test Report", "", "", "How long will it last, and would you ship it?"],
+[[2026, 11, 15], "", "Fix-It 5: Test Report Talks, Day 2", "", "", "", "", "", "How long will it last, and would you ship it?"],
+[[2026, 11, 16], "Minimum Day", "Overflow Talks, Word Showdown", "", "", "", "", "", "Every word from this semester."],
+[[2026, 11, 17], "Minimum Day", "Shop Cleanup and Parts Inventory", "", "", "", "", "", ""],
+[[2026, 11, 18], "Minimum Day", "Free Build, Best of Semester Awards", "", "", "", "", "", ""],
+[[2026, 11, 21], "No School: Winter Break", "", "", "", "", "", "", ""],
+[[2026, 11, 22], "No School: Winter Break", "", "", "", "", "", "", ""],
+[[2026, 11, 23], "No School: Winter Break", "", "", "", "", "", "", ""],
+[[2026, 11, 24], "No School: Winter Break", "", "", "", "", "", "", ""],
+[[2026, 11, 25], "No School: Winter Break", "", "", "", "", "", "", ""],
+[[2026, 11, 28], "No School: Winter Break", "", "", "", "", "", "", ""],
+[[2026, 11, 29], "No School: Winter Break", "", "", "", "", "", "", ""],
+[[2026, 11, 30], "No School: Winter Break", "", "", "", "", "", "", ""],
+[[2026, 11, 31], "No School: Winter Break", "", "", "", "", "", "", ""],
+[[2027, 0, 1], "No School: Winter Break", "", "", "", "", "", "", ""],
+[[2027, 0, 4], "No School: Winter Break", "", "", "", "", "", "", ""],
+[[2027, 0, 5], "No School: Winter Break", "", "", "", "", "", "", ""],
+[[2027, 0, 6], "No School: Winter Break", "", "", "", "", "", "", ""],
+[[2027, 0, 7], "No School: Winter Break", "", "", "", "", "", "", ""],
+[[2027, 0, 8], "No School: Winter Break", "", "", "", "", "", "", ""],
+[[2027, 0, 11], "No School: Professional Development Day", "", "", "", "", "", "", ""],
+[[2027, 0, 12], "", "Unit 3: CES Watch Party", "CES Reflection", "Canvas", "", "Video: CES highlights: https://www.youtube.com/watch?v=m9mCqZ7tmUg", "", "Find one product that could change a factory."],
+[[2027, 0, 13], "Late Start", "Read the Machine’s Language: G-code (2.3)", "Vocab Factory: Set 9", "", "", "Video: G-code and M-code explained: https://www.youtube.com/watch?v=kzeWGijH4is\nVocab Factory game: https://zzahur.github.io/CIM/cim-vocab.html\nSimulator: Toolpath Lab: https://zzahur.github.io/CIM/toolpath.html", "", "Trace a tool with G00, G01, G02 and G03."],
+[[2027, 0, 14], "", "Toolpath Lab Challenge (2.3)", "G-code by Hand", "Canvas", "", "Simulator: Toolpath Lab: https://zzahur.github.io/CIM/toolpath.html", "", "Write a program that cuts a shape."],
+[[2027, 0, 15], "", "Speeds and Feeds (2.3)", "", "", "CES Reflection", "Video: Speeds and feeds: https://www.youtube.com/watch?v=uw8uL2jjEBs", "", "Calculate a safe spindle speed and feed rate."],
+[[2027, 0, 18], "No School: Dr. Martin Luther King Jr. Day", "", "", "", "", "", "", ""],
+[[2027, 0, 19], "", "Inventor CAM: Setup and Stock (2.3)", "", "", "G-code by Hand", "Video: Inventor CAM from start to finish: https://www.youtube.com/watch?v=uRBOtH3XXjc", "", "Set the stock and the zero point."],
+[[2027, 0, 20], "Late Start", "Inventor CAM: Facing and Pockets (2.3)", "", "", "", "Video: Inventor CAM from start to finish: https://www.youtube.com/watch?v=uRBOtH3XXjc", "", "Choose a toolpath for each feature."],
+[[2027, 0, 21], "", "Inventor CAM: Contours and Drilling (2.3)", "", "", "", "Video: Inventor CAM from start to finish: https://www.youtube.com/watch?v=uRBOtH3XXjc", "", "Finish the walls and holes."],
+[[2027, 0, 22], "", "Inventor CAM Project: Nameplate", "", "", "", "", "", "Program your own part."],
+[[2027, 0, 25], "", "Inventor CAM Project: Simulate and Post", "Finish CAM project", "Canvas", "", "Video: Get G-code from Inventor CAM: https://www.youtube.com/watch?v=RWoEmHFhPqk", "", "Catch a crash before it happens."],
+[[2027, 0, 26], "", "2.3 Quiz / Word Check 9", "", "", "Inventor CAM Nameplate", "", "", ""],
+[[2027, 0, 27], "Late Start", "WALL-E, Part 1", "", "", "", "", "", "Watch what the machines do for people."],
+[[2027, 0, 28], "", "WALL-E, Part 2", "", "", "", "", "", "Watch what the people stop doing."],
+[[2027, 0, 29], "", "WALL-E Debate", "WALL-E Response", "Canvas", "", "Video: Inside China’s dark factories: https://www.youtube.com/watch?v=ftY-MH5mdbw", "", "When does automation help, and when does it take something away?"],
+[[2027, 1, 1], "", "Factory AI 1: Rules or Learning?", "Vocab Factory: Set 10", "", "WALL-E Response", "Video: How plants use AI now: https://www.youtube.com/watch?v=M0HmnB1NImA\nVocab Factory game: https://zzahur.github.io/CIM/cim-vocab.html", "", "Tell a rule from a model that learned."],
+[[2027, 1, 2], "", "Factory AI 2: Teach a Camera", "", "", "", "", "", "Train a model to sort good cubes from bad ones."],
+[[2027, 1, 3], "Late Start", "Factory AI 2: Break Your Camera", "AI Inspector report", "Canvas", "", "Teachable Machine: https://teachablemachine.withgoogle.com/", "", "Find out what fools your model, and why."],
+[[2027, 1, 4], "", "Factory AI 3: The Cost of Being Wrong", "", "", "", "Video: AI vision inspection: https://www.youtube.com/watch?v=DEv3wASCYzo\nSimulator: Inspector Lab: https://zzahur.github.io/CIM/inspector.html", "", "Set an inspection line that costs the least."],
+[[2027, 1, 5], "", "Factory AI 4: Machines That Ask for Help", "", "", "AI Inspector", "Video: AI that predicts failures: https://www.youtube.com/watch?v=nt-KzlFhd5U", "", "Read a vibration trend and pick a repair day."],
+[[2027, 1, 8], "", "Factory AI 5: How a Language Model Writes", "", "", "", "Simulator: Next Word Lab: https://zzahur.github.io/CIM/nextword.html", "", "Build text one piece at a time."],
+[[2027, 1, 9], "", "Factory AI 6: Catch the Copilot", "Catch the Copilot", "Canvas", "", "", "", "Find the mistakes in an AI's shop instructions."],
+[[2027, 1, 10], "Late Start", "Factory AI 7: Digital Twins and Robots That Learn", "", "", "Catch the Copilot", "Video: Humanoid robots work a full shift: https://www.youtube.com/watch?v=B0-flOh2Tv4", "", "Explain why robots practice in simulation."],
+[[2027, 1, 11], "", "Factory AI 8: Jobs, Safety and Who Is Responsible", "AI Cell Proposal", "Canvas", "", "", "", "Choose where a person must stay in charge."],
+[[2027, 1, 12], "", "Factory AI Quiz / Word Check 10", "", "", "AI Cell Proposal", "", "", ""],
+[[2027, 1, 15], "No School: Presidents’ Day", "", "", "", "", "", "", ""],
+[[2027, 1, 16], "", "History of Robots (3.1.1)", "Vocab Factory: Set 11", "", "", "Vocab Factory game: https://zzahur.github.io/CIM/cim-vocab.html", "", "Trace robots from Unimate to today."],
+[[2027, 1, 17], "Late Start", "Robots at Work Today (3.1.1)", "", "", "", "Video: Humanoid robots at BMW: https://www.youtube.com/watch?v=RxMJ_Jzz8_o", "", "Match a robot type to a job."],
+[[2027, 1, 18], "", "RoboCell: Set Up (3.1.2 A)", "", "", "", "Video: RoboCell 3.1.2 A walkthrough: https://www.youtube.com/watch?v=PB25gz7UnJ0", "", "Build a cell in simulation."],
+[[2027, 1, 19], "", "RoboCell: Record and Teach (3.1.2 B, C)", "", "", "", "Video: Teach positions in RoboCell: https://www.youtube.com/watch?v=szgJ6Tag4qY", "", "Save positions two ways."],
+[[2027, 1, 22], "", "RoboCell Activity 1: Pick and Place", "", "", "", "", "", "Move a block and return home."],
+[[2027, 1, 23], "", "RoboCell Activity 1: Stack Three", "Finish Activity 1", "Canvas", "", "", "", "Stack blocks that face the same way."],
+[[2027, 1, 24], "Late Start", "RoboCell: Relative Positions (3.1.2 D)", "", "", "RoboCell Activity 1", "Playlist: RoboCell tutorials: https://www.youtube.com/playlist?list=PLJuwb3xnlvclFigEg127kl_0baNgBkWjG", "", "Teach one point and calculate the rest."],
+[[2027, 1, 25], "", "RoboCell: Go Circular (3.1.2 E)", "", "", "", "", "", "Move along an arc."],
+[[2027, 1, 26], "", "RoboCell: 3.1.2 F", "", "", "", "", "", "Combine moves into a routine."],
+[[2027, 2, 1], "", "RoboCell Activity 2 Work Day", "Finish Activity 2", "Canvas", "", "", "", "Explain your code."],
+[[2027, 2, 2], "", "RoboCell: 3.1.2 G", "", "", "RoboCell Activity 2", "", "", "Add a second device to the cell."],
+[[2027, 2, 3], "Late Start", "RoboCell: Design Your Own Cell (3.1.2 H)", "", "", "", "", "", "Lay out a cell that works."],
+[[2027, 2, 4], "", "RoboCell: 3.1.2 H Work Day", "Finish Activity 3", "Canvas", "", "", "", "Cut the cycle time."],
+[[2027, 2, 5], "", "Robots or Humans? (3.1.3) / Word Check 11", "", "", "RoboCell Activity 3", "Video: Inside China’s dark factories: https://www.youtube.com/watch?v=ftY-MH5mdbw", "", "Decide which jobs should be automated."],
+[[2027, 2, 8], "", "Robotic Automation (3.1.4)", "Study for quiz", "", "", "", "", ""],
+[[2027, 2, 9], "", "3.1 Quiz / Three Kinds of Power (3.2.1)", "Vocab Factory: Set 12", "", "", "Vocab Factory game: https://zzahur.github.io/CIM/cim-vocab.html", "", "Compare electrical, mechanical and fluid power."],
+[[2027, 2, 10], "Late Start", "Power Formulas (3.2.1)", "", "", "", "", "", "Calculate work and power."],
+[[2027, 2, 11], "", "Fluid Power Formulas (3.2.1)", "Study for quiz", "", "", "", "", "Find the force of a cylinder."],
+[[2027, 2, 12], "", "Cube Feeder: Brainstorm (3.2.2)", "", "", "", "", "", "Push one cube at a time."],
+[[2027, 2, 15], "", "Cube Feeder: CAD and Print (3.2.2)", "", "", "", "", "", "Design the magazine and pusher."],
+[[2027, 2, 16], "", "Cube Feeder: Build (3.2.2)", "", "", "", "", "", "Connect valves, lines and cylinder."],
+[[2027, 2, 17], "Late Start", "Cube Feeder: Program (3.2.2)", "", "", "", "", "", "Time the push with a sensor."],
+[[2027, 2, 18], "", "Cube Feeder: Test (3.2.2)", "", "", "", "", "", "Feed 20 cubes with no jam."],
+[[2027, 2, 19], "", "3.2 Quiz / Word Check 12", "", "", "Cube Feeder Sign-Off", "", "", ""],
+[[2027, 2, 22], "No School: Spring Break", "", "", "", "", "", "", ""],
+[[2027, 2, 23], "No School: Spring Break", "", "", "", "", "", "", ""],
+[[2027, 2, 24], "No School: Spring Break", "", "", "", "", "", "", ""],
+[[2027, 2, 25], "No School: Spring Break", "", "", "", "", "", "", ""],
+[[2027, 2, 26], "No School: Spring Break", "", "", "", "", "", "", ""],
+[[2027, 2, 29], "No School: Farm Workers’ Day (observed)", "", "", "", "", "", "", ""],
+[[2027, 2, 30], "", "The Real Robot: Safety and Teaching (3.3)", "Vocab Factory: Set 13", "", "", "Video: Program the ER4u arm: https://www.youtube.com/watch?v=xKQqZktGXX0\nVocab Factory game: https://zzahur.github.io/CIM/cim-vocab.html", "", "Jog the arm slowly and save points."],
+[[2027, 2, 31], "Late Start", "The Real Robot: Pick and Place (3.3)", "", "", "", "", "", "Move from simulation to the real arm."],
+[[2027, 3, 1], "", "The Real Robot: Pallet Loop (3.3)", "", "", "", "", "", "Stack a layer with offsets."],
+[[2027, 3, 2], "", "Machines That Talk: Handshakes (3.3)", "", "", "", "", "", "Trade ready and done signals."],
+[[2027, 3, 5], "", "Machines That Talk: Feeder and Robot (3.3)", "", "", "", "", "", "Pick only when a cube is there."],
+[[2027, 3, 6], "", "Real Robot Sign-Off (3.3)", "Study for quiz", "", "Real Robot Sign-Off", "", "", "Run a pick with a sensor, three times in a row."],
+[[2027, 3, 7], "Late Start", "3.3 Quiz / Unit Review", "", "", "", "Vocab Factory game: https://zzahur.github.io/CIM/cim-vocab.html", "", ""],
+[[2027, 3, 8], "", "Unit Review: Word Showdown", "Study for test", "", "", "Vocab Factory game: https://zzahur.github.io/CIM/cim-vocab.html", "", ""],
+[[2027, 3, 9], "", "Unit 3 Test", "", "", "", "", "", "20 questions in Canvas."],
+[[2027, 3, 12], "", "Unit 4: CIM Systems (4.1)", "", "", "", "Video: Inside China’s dark factories: https://www.youtube.com/watch?v=ftY-MH5mdbw", "", "Compare cells, transfer lines and flexible systems."],
+[[2027, 3, 13], "", "Careers: Who Runs the Factory? (4.1)", "Career Snapshot", "Canvas", "", "Bureau of Labor Statistics careers: https://www.bls.gov/ooh/", "", "Find a job, its training and its pay."],
+[[2027, 3, 14], "Late Start", "4.1 Quiz / Word Check 13", "", "", "Career Snapshot", "", "", ""],
+[[2027, 3, 15], "", "Cube Factory Launch: Requirements and Roles (4.2)", "", "", "", "", "", "Write goals you can measure."],
+[[2027, 3, 16], "", "Cube Factory: Layout (4.2)", "Layout sheet", "", "", "", "", "Draw the flow from print to pallet."],
+[[2027, 3, 19], "", "Factory 1: Layout Review", "", "", "Factory 1: Layout Review", "", "", "Will this plan work?"],
+[[2027, 3, 20], "", "Cube Factory: Build Stations", "", "", "", "", "", "Build and test your station alone."],
+[[2027, 3, 21], "Late Start", "Cube Factory: Build Stations", "", "", "", "", "", "Build and test your station alone."],
+[[2027, 3, 22], "", "Cube Factory: Build Stations", "", "", "", "", "", "Print cubes for the run."],
+[[2027, 3, 23], "", "Cube Factory: Build Stations", "", "", "", "", "", "Fix the failure you see most."],
+[[2027, 3, 26], "", "Factory 2: Station Sign-Off", "", "", "Factory 2: Station Sign-Off", "", "", "Does each station work alone?"],
+[[2027, 3, 27], "", "Cube Factory: Join Feeder and Conveyor", "", "", "", "", "", "Connect two stations first."],
+[[2027, 3, 28], "Late Start", "Cube Factory: Join Conveyor and Robot", "", "", "", "", "", "Add the handshake."],
+[[2027, 3, 29], "", "Cube Factory: Full Line", "", "", "", "", "", "Run slowly, then speed up."],
+[[2027, 3, 30], "", "Cube Factory: Full Line", "", "", "", "", "", "Log every stop."],
+[[2027, 4, 3], "", "Cube Factory: Full Line", "", "", "", "", "", "Fix the top cause of stops."],
+[[2027, 4, 4], "", "Cube Factory: Full Line", "Study for quiz", "", "", "", "", "Raise first-pass yield."],
+[[2027, 4, 5], "Late Start", "4.2 Quiz / Cube Factory: Tune-Up", "", "", "", "", "", "Calculate OEE for your line."],
+[[2027, 4, 6], "", "Factory 3: Acceptance Test", "", "", "Factory 3: Acceptance Test", "", "", "Can it fill one pallet with no hands?"],
+[[2027, 4, 7], "", "Factory 3: Acceptance Test, Second Tries", "", "", "", "", "", "Can it fill one pallet with no hands?"],
+[[2027, 4, 10], "", "Upgrade Day: Add an Inspector", "", "", "", "", "", "Add a quality check to the line."],
+[[2027, 4, 11], "", "Factory 4: Production Run, Day 1", "", "", "", "", "", "How long can it run?"],
+[[2027, 4, 12], "Late Start", "Factory 4: Production Run, Day 2", "Finish run data", "Canvas", "", "", "", "How long can it run?"],
+[[2027, 4, 13], "", "Analyze the Run", "", "", "Factory 4: Production Run Data", "", "", "Find uptime, yield and time between failures."],
+[[2027, 4, 14], "", "EoC Practice A", "Vocab Factory: every set", "", "", "Vocab Factory game: https://zzahur.github.io/CIM/cim-vocab.html", "", "Find your weakest area."],
+[[2027, 4, 17], "", "EoC Review Stations", "", "", "", "", "", "Work on your weakest area."],
+[[2027, 4, 18], "", "EoC Practice B", "", "", "", "", "", ""],
+[[2027, 4, 19], "Late Start", "PLTW End-of-Course Exam, Session 1", "", "", "", "", "", "About 25 questions."],
+[[2027, 4, 20], "", "PLTW End-of-Course Exam, Session 2", "", "", "", "", "", "About 25 questions."],
+[[2027, 4, 21], "", "Launch: Film and Edit", "Finish the video", "Canvas", "", "", "", "Sell the system in 20 seconds."],
+[[2027, 4, 24], "", "Launch: Rehearse the Pitch", "", "", "Factory 5: Launch Video", "", "", "Lead with your best number."],
+[[2027, 4, 25], "", "Factory 5: Launch Pitch", "", "", "Factory 5: Launch Pitch", "", "", "Would a customer buy it?"],
+[[2027, 4, 26], "Late Start", "Factory 5: Launch Pitch and Video Premiere", "", "", "", "", "", "Would a customer buy it?"],
+[[2027, 4, 27], "Minimum Day", "Shop Cleanup and Parts Inventory", "", "", "", "", "", ""],
+[[2027, 4, 28], "Minimum Day", "Free Build", "", "", "", "", "", ""],
+[[2027, 4, 31], "No School: Memorial Day", "", "", "", "", "", "", ""],
+[[2027, 5, 1], "Minimum Day", "Letters to Next Year's Class", "", "", "", "", "", ""],
+[[2027, 5, 2], "Minimum Day", "Awards and Showcase", "", "", "", "", "", "The year's best builds."],
+[[2027, 5, 3], "Minimum Day", "Last Day of School", "", "", "", "", "", ""]
+];
+const $ = s => document.querySelector(s), DAY = 864e5;
+const D = (y, m, d) => new Date(y, m, d), key = d => d.getFullYear() * 1e4 + d.getMonth() * 100 + d.getDate();
+const add = (d, n) => D(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const now = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(window.TEST_NOW ? new Date(window.TEST_NOW) : new Date()).map(x => [x.type, +x.value])); return D(p.year, p.month - 1, p.day); };
+const monday = d => add(d, -((d.getDay() + 6) % 7));
+let days = new Map(), week = null, follow = true, home = null, ready = false;
+
+/* asks Google Sheets for one tab. The sheet must be shared as "Anyone with the link can view". */
+function ask(tab) {
+  return new Promise((ok, no) => {
+    const cb = 'cal' + Math.random().toString(36).slice(2), s = document.createElement('script'), end = f => v => { clearTimeout(t); s.remove(); setTimeout(() => delete window[cb], 0); f(v); }, t = setTimeout(end(no), 15000);
+    window[cb] = r => r && r.status !== 'error' && r.table ? end(ok)(r.table) : end(no)();
+    s.onerror = end(no);
+    s.src = `https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:json;responseHandler:${cb}&headers=1&sheet=${encodeURIComponent(tab)}&t=${Date.now()}`;
+    document.head.append(s);
+  });
+}
+function toDate(c) { if (!c || c.v == null) return null; let m = /^Date\((\d+),(\d+),(\d+)/.exec(c.v); if (m) return D(+m[1], +m[2], +m[3]); m = /^\s*(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})/.exec(c.f || c.v); return m ? D(+m[3] < 100 ? 2000 + +m[3] : +m[3], m[1] - 1, +m[2]) : null; }
+function read(tb) {
+  const col = {}, out = []; tb.cols.forEach((c, i) => { const l = (c.label || '').trim().toLowerCase().replace(':', ''); if (l && !(l in col)) col[l] = i; });
+  const g = (r, ...n) => { for (const x of n) if (x in col) { const c = r.c[col[x]]; if (c && c.v != null) return String(c.f != null && typeof c.v !== 'string' ? c.f : c.v).trim(); } return ''; };
+  if (!('date' in col)) return out;
+  tb.rows.forEach(r => { const d = toDate(r.c[col.date]); if (d) out.push({ d, cw: g(r, 'cw', 'classwork'), hw: g(r, 'hw', 'homework'), res: g(r, 'resources', 'resource'), obj: g(r, 'objective', 'objectives'), sch: g(r, 'schedule'), turn: g(r, 'turn in'), due: g(r, 'due'), ex: g(r, 'extra practice') }); });
+  return out;
+}
+let saved = false;
+async function load() {
+  let got = [];
+  if (SHEET) { const a = await Promise.allSettled(TABS.map(ask)); a.forEach(x => { if (x.status === 'fulfilled') got.push(...read(x.value)); }); }
+  if (got.length) saved = false;
+  else { if (ready) return; saved = true; got = SAVED.map(r => ({ d: D(...r[0]), sch: r[1], cw: r[2], hw: r[3], turn: r[4], due: r[5], res: r[6], ex: r[7], obj: r[8] })); }
+  const m = new Map(); got.forEach(x => { const k = key(x.d), o = m.get(k); if (!o || !o.cw && !o.hw && !o.sch) m.set(k, x); }); days = m; ready = true; draw(0);
+}
+const link = t => esc(t).replace(/https?:\/\/[^\s,;]+[^\s,;.)]/g, u => { let n = u.replace(/^https?:\/\/(www\.)?/, '').split(/[\/?#]/)[0]; return `<a href="${u}" target="_blank" rel="noopener">${n}</a>`; });
+/* one resource per line: a name, a colon and the web address */
+const resources = t => t.split(/\n+/).filter(Boolean).map(l => { const m = /^(.*?):?\s*(https?:\/\/\S+)\s*$/.exec(l.trim()); return m && m[1] ? `<a href="${esc(m[2])}" target="_blank" rel="noopener">${esc(m[1])}</a>` : `<span>${link(l)}</span>`; }).join('');
+/* turns one calendar cell into the parts of a card */
+function parse(x) {
+  const sch = (x && x.sch || '').trim(); let t = (x && x.cw || '').trim(), note = '', tag = '', m;
+  if (/^no\b/i.test(sch)) { m = /^(no [a-z]+)[:\s]*(.*)$/i.exec(sch) || [0, sch, '']; return { off: true, parts: [/^no class/i.test(sch) ? 'No CIM today' : 'No school'], sub: m[2], note, tag }; }
+  if (!t) return { off: true, parts: [sch || 'No class'], note, tag };
+  note = sch.replace(/ (Block|Day)/, w => w.toLowerCase());
+  if (m = /^(Unit \d+):\s*/i.exec(t)) { note = [m[1], note].filter(Boolean).join(', '); t = t.slice(m[0].length); }
+  tag = isExam(t) ? 'Exam' : /\bfinal\b/i.test(t) ? 'Final' : isTest(t) ? 'Test' : isQuiz(t) ? 'Quiz' : /^(cube factory|factory \d|fix-it|agv|cube feeder|robocell|the real robot|machines that talk)/i.test(t) ? 'Build' : /\blabs?\b/i.test(t) ? 'Lab' : /\bdue\b/i.test(t) ? 'Due' : '';
+  return { off: false, parts: t.split(/\s+\/\s+/).filter(Boolean), note, tag };
+}
+const isExam = t => /End-of-Course Exam/i.test(t);
+const isTest = t => /^test$/i.test(t.trim()) || /\bunit \d+ test\b/i.test(t), isQuiz = t => /\bquiz\b/i.test(t);
+const sm = d => MON[d.getMonth()].slice(0, 3) + ' ' + d.getDate();
+function span() { const k = [...days.values()].filter(x => x.cw || x.hw || x.sch).map(x => +x.d); return [monday(new Date(Math.min(...k))), monday(new Date(Math.max(...k)))]; }
+/* Monday to Friday shows this week. Saturday and Sunday move on to the next one. Breaks skip ahead to the next week with class. */
+function current() {
+  const t = now(), wd = t.getDay(), [a, b] = span(); let w = monday(wd === 6 ? add(t, 2) : wd === 0 ? add(t, 1) : t);
+  if (w < a) return a; if (w > b) return b;
+  const has = m => [0, 1, 2, 3, 4].some(i => { const x = days.get(key(add(m, i))); return x && x.cw && !parse(x).off; }); let g = w;
+  while (!has(g) && g < b) g = add(g, 7); return has(g) ? g : w;
+}
+function draw(dir) {
+  home = current(); if (follow || !week) week = home;
+  const t = now(), [a, b] = span(), diff = Math.round((week - monday(t)) / DAY / 7), end = add(week, 4);
+  $('#title').textContent = diff === 0 ? 'This week' : diff === 1 ? 'Next week' : diff === -1 ? 'Last week' : +week === +home ? (diff > 0 ? 'Coming up' : 'Last week of class') : 'Week of ' + MON[week.getMonth()] + ' ' + week.getDate();
+  $('#dates').textContent = `${MON[week.getMonth()]} ${week.getDate()} to ${end.getMonth() !== week.getMonth() ? MON[end.getMonth()] + ' ' : ''}${end.getDate()}${saved && SHEET ? '. Saved copy, the live calendar isn’t loading.' : ''}`;
+  const soon = f => { const x = [...days.values()].filter(x => x.d >= t && x.cw && !parse(x).off && f(x.cw)).sort((p, q) => p.d - q.d)[0]; return x && x.d; };
+  const nb = (l, d) => d ? `<div>${l}<b>${+d === +t ? 'Today' : DOW[d.getDay()].slice(0, 3) + ', ' + sm(d)}</b></div>` : '';
+  $('#next').innerHTML = nb('Next quiz', soon(isQuiz)) + nb('Next test', soon(isTest)) + (left0 => left0 > 0 ? `<div>PLTW exam in<b>${left0} day${left0 > 1 ? 's' : ''}</b></div>` : '')(soon(isExam) ? Math.round((soon(isExam) - t) / DAY) : 0);
+  $('#prev').disabled = week <= a; $('#fwd').disabled = week >= b; $('#today').disabled = +week === +home;
+  const tr = $('#track'); tr.className = 'track' + (dir ? ' slide' : ''); tr.style.setProperty('--d', dir * 46 + 'px');
+  const html = [0, 1, 2, 3, 4].map(i => {
+    const d = add(week, i), x = days.get(key(d)), p = parse(x), is = +d === +t, r = x && x.res;
+    return `<article class="card${p.off ? ' off' : ''}${is ? ' now' : ''}" style="--i:${i}"${is ? ' aria-current="date"' : ''}><div class="top"><span class="dow">${is ? 'Today' : `<span class="long">${DOW[d.getDay()]}</span><span class="short">${DOW[d.getDay()].slice(0, 3)}</span>`}<span class="dt">${is ? DOW[d.getDay()].slice(0, 3) + ', ' : ''}${sm(d)}</span></span>${p.tag ? `<span class="tag ${p.tag}">${p.tag}</span>` : ''}</div>
+<div class="body">${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}${p.parts.map(q => `<h2>${link(q)}</h2>`).join('')}${p.sub ? `<p class="obj">${esc(p.sub)}</p>` : ''}${x && x.obj ? `<p class="obj">${link(x.obj)}</p>` : ''}${r || x && x.ex ? `<div class="res">${r ? resources(r) : ''}${x.ex ? `<span>Extra practice: ${link(x.ex)}</span>` : ''}</div>` : ''}</div>
+${x && x.due && !p.off ? `<div class="due"><b>Due:</b> ${x.due.split(/\s+\/\s+/).map(link).join('<br>')}</div>` : ''}${p.off || !x ? '' : x && x.hw ? `<div class="hw"><b>Homework${x.turn && x.turn !== x.hw ? ', ' + (/binder/i.test(x.turn) ? 'binder' : 'on ' + (x.turn === 'Paper' ? 'paper' : esc(x.turn))) : ''}</b>${link(x.hw)}</div>` : '<div class="hw none">No homework</div>'}</article>`;
+  }).join('');
+  if (tr.dataset.h !== html || dir) { tr.dataset.h = html; tr.innerHTML = html; $('#pick').innerHTML = [0, 1, 2, 3, 4].map(i => { const d = add(week, i); return `<button data-i="${i}"${+d === +t ? ' class="t"' : ''} aria-label="${DOW[d.getDay()]}, ${sm(d)}">${DOW[d.getDay()].slice(0, 3)}<small>${d.getDate()}</small></button>`; }).join(''); center(); }
+}
+/* asks Canvas for more room when a week has a lot of text */
+let sent = 0;
+function fit() { if (parent === window) return; const k = getComputedStyle($('.wrap')), h = Math.ceil($('header').offsetHeight + $('#track').offsetHeight + ($('#pick').offsetHeight ? $('#pick').offsetHeight + 18 : 0) + 18 + parseFloat(k.paddingTop) + parseFloat(k.paddingBottom)); if (h === sent) return; sent = h; parent.postMessage(JSON.stringify({ subject: 'lti.frameResize', height: Math.max(400, h) }), '*'); }
+const left = c => c.offsetLeft - $('#track').firstElementChild.offsetLeft;
+function center() { fit(); const tr = $('#track'), c = tr.querySelector('.now') || tr.querySelector('.card:not(.off)'); if (c && c.classList.contains('card')) tr.scrollLeft = left(c); mark(); }
+/* highlights the day buttons for the cards on screen */
+function mark() { const tr = $('#track'), c = [...tr.querySelectorAll('.card')], x = tr.scrollLeft + 8; if (c.length) $('#pick').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', left(c[i]) + c[i].offsetWidth > x + 20 && left(c[i]) + 20 < x + tr.clientWidth)); }
+function go(n) { if (!ready) return; week = add(week, n * 7); follow = +week === +current(); draw(n); }
+$('#prev').onclick = () => go(-1); $('#fwd').onclick = () => go(1);
+$('#today').onclick = () => { const b = week > home ? -1 : 1; follow = true; draw(b); };
+$('#track').addEventListener('scroll', mark, { passive: true });
+$('#pick').onclick = e => { const b = e.target.closest('button'); if (b) $('#track').scrollTo({ left: left($('#track').children[b.dataset.i]), behavior: 'smooth' }); };
+$('#track').onkeydown = e => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); };
+/* re-measures whenever the space changes, so cards never stop halfway */
+let wide = 0; new ResizeObserver(() => { const w = $('#track').clientWidth; if (w !== wide) { wide = w; center(); } else fit(); }).observe($('#track')); addEventListener('load', () => setTimeout(() => { sent = 0; fit(); }, 1500));
+load(); setInterval(load, REFRESH_MINUTES * 6e4); setInterval(() => ready && draw(0), 6e4);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+</script>
+</body>
+</html>

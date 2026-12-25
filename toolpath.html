@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toolpath Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800&display=swap"><style>*{box-sizing:border-box;margin:0}:root{--navy:#071338;--deep:#0d1f55;--gold:#f0b429;--sky:#8fd0f7;--mute:#b9c6e6;--line:rgba(255,255,255,.16)}
+body{font:400 16px/1.45 "Nunito Sans","Avenir Next",Avenir,"Segoe UI",sans-serif;background:var(--navy);color:#fff;-webkit-font-smoothing:antialiased}
+header{padding:16px clamp(14px,2.4vw,24px) 10px}h1{font-size:clamp(22px,3vw,28px);line-height:1.15;letter-spacing:-.01em}header p{color:var(--mute);max-width:70ch;margin-top:4px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:14px;padding:0 clamp(14px,2.4vw,24px) 14px}
+.stage{min-width:0;display:grid;gap:10px;align-content:start}canvas{display:block;width:100%;background:#040b24;touch-action:none}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+aside{display:grid;gap:12px;align-content:start}.c label{display:flex;justify-content:space-between;gap:8px;font-size:15px}.c output{font-weight:700;color:var(--sky);white-space:nowrap}
+input[type=range]{width:100%;height:28px;accent-color:var(--gold);background:none}
+.btns{display:flex;flex-wrap:wrap;gap:8px}button,select{font-family:inherit;font-size:15px;font-weight:700;line-height:1.2;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.4);min-height:44px;padding:8px 14px;cursor:pointer}button:hover{background:rgba(255,255,255,.24)}button.go{background:var(--gold);color:#0c1733;border-color:var(--gold)}button[aria-pressed=true]{background:#dce8f7;color:#0c1733}select{width:100%;background:#0d1f55}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:32px}.chk input{width:20px;height:20px;accent-color:var(--gold)}
+dl.read{display:grid;grid-template-columns:1fr auto;gap:5px 12px;border-top:3px solid var(--gold);background:var(--deep);padding:11px 13px;font-size:15px}dt{color:var(--mute)}dd{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+details{margin:0 clamp(14px,2.4vw,24px) 18px;background:#fff;color:#0c1733}summary{padding:13px 18px;font-weight:700;cursor:pointer;font-size:17px;color:#102a6e}details>div{padding:0 18px 16px;max-width:76ch}details p{margin:8px 0}details ol{padding-left:22px}details li{margin:6px 0}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+.wide{padding:0 clamp(14px,2.4vw,24px) 14px}.box4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.box4 div{background:var(--deep);padding:10px 12px;font-size:15px;color:var(--mute)}.box4 b{display:block;font-size:26px;line-height:1.15;color:#fff}.box4 .bad b{color:#ff8f7a}.box4 .ok b{color:#7fe0b0}
+textarea{width:100%;background:#040b24;color:#fff;border:1px solid rgba(255,255,255,.4);padding:12px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical}.msg{font-size:15px;line-height:1.45;padding:10px 12px;background:var(--deep);border-top:3px solid var(--gold)}.msg p{margin:3px 0}.warn{color:#ffb3a5}.good{color:#7fe0b0}
+@media(max-width:560px){.box4{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body>
+<header><h1>Toolpath Lab</h1><p>Type G-code and watch the tool move. Match the gold shape.</p></header>
+<main><div class="stage"><canvas id="c"></canvas><div id="msg" class="msg" aria-live="polite"></div></div><aside><label for="code" style="font-weight:700">Your program</label><textarea id="code" rows="15" spellcheck="false"></textarea><div class="btns" id="btns"></div><dl class="read" id="read"></dl></aside></main>
+<details><summary>How it works, and what to try</summary><div><p>This is the top view of a 4 by 3 inch plate. X goes right, Y goes up, and Z0 is the top of the plate. A negative Z cuts. The end mill is 0.25 inch across.</p>
+<ol><li><strong>G90</strong> positions from zero. <strong>G91</strong> positions from where you are. <strong>G20</strong> inches. <strong>G21</strong> millimeters.</li><li><strong>G00</strong> rapid move. <strong>G01</strong> straight cut at feed rate F.</li><li><strong>G02</strong> clockwise arc. <strong>G03</strong> counterclockwise arc. X and Y are the end point. I and J are the distance from the start point to the center.</li><li><strong>M03 S2000</strong> spindle on. <strong>M05</strong> spindle off. <strong>M30</strong> end.</li></ol>
+<p><strong>Try this:</strong> finish the gold shape. Then delete the line that lifts the tool and run it again. Then cut your first letter.</p></div></details>
+<script>
+const $=s=>document.querySelector(s),P={},cv={};let paused=false;
+const C={blue:'#6ea0ff',sky:'#8fd0f7',gold:'#f0b429',white:'#fff',mute:'#b9c6e6',line:'rgba(255,255,255,.18)',red:'#ff8f7a',green:'#7fe0b0'};
+const sig=(x,n=3)=>{if(!isFinite(x))return x>0?'∞':'-';if(x===0)return'0';const a=Math.abs(x);return a>=1e5||a<1e-3?x.toExponential(n-1).replace(/e([+-]\d+)/,(m,e)=>' × 10'+String(+e).replace(/[-\d]/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]||'⁻')):(+x.toPrecision(n)).toString()};
+/* a slider: id, name, min, max, step, start value, unit */
+function slider(id,name,min,max,step,val,unit,on){const d=document.createElement('div');d.className='c';d.innerHTML=`<label for="${id}">${name}<output id="o_${id}"></output></label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}">`;$('#ctl').append(d);const i=d.querySelector('input'),f=q=>{P[id]=+i.value;d.querySelector('output').textContent=(+(+i.value).toPrecision(4))+(unit?(/^[°%]/.test(unit)?'':' ')+unit:'');if(q)(on||changed)(id)};i.oninput=()=>f(1);f(0);return i}
+const setv=(id,v)=>{const i=$('#'+id);i.value=v;P[id]=+i.value;const o=$('#o_'+id);o.textContent=o.textContent.replace(/^[-\d.]+/,+(+i.value).toPrecision(4))};
+function check(id,name,val,on){const l=document.createElement('label');l.className='chk';l.innerHTML=`<input type="checkbox" id="${id}"${val?' checked':''}>${name}`;$('#ctl').append(l);P[id]=!!val;l.firstChild.onchange=e=>{P[id]=e.target.checked;(on||changed)(id)}}
+function choose(id,name,opts,on){const d=document.createElement('div');d.className='c';d.innerHTML=`<label for="${id}">${name}</label><select id="${id}">${opts.map((o,i)=>`<option value="${i}">${o}</option>`)}</select>`;$('#ctl').append(d);P[id]=0;d.querySelector('select').onchange=e=>{P[id]=+e.target.value;(on||changed)(id)}}
+function button(t,f,go){let b=$('#btns');const e=document.createElement('button');e.textContent=t;if(go)e.className='go';e.onclick=()=>f(e);b.append(e);return e}
+function readout(o){$('#read').innerHTML=Object.entries(o).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}
+/* a canvas that stays sharp: g.w and g.h are in page pixels */
+function canvas(id,ratio,label){const c=$('#'+id);c.setAttribute('role','img');c.setAttribute('aria-label',label);const g=c.getContext('2d');cv[id]=g;g.fit=()=>{const w=c.clientWidth,h=Math.round(Math.max(150,w*ratio)),k=Math.min(2,devicePixelRatio||1);c.style.height=h+'px';if(c.width!==Math.round(w*k)||c.height!==Math.round(h*k)){c.width=Math.round(w*k);c.height=Math.round(h*k)}g.setTransform(k,0,0,k,0,0);g.w=w;g.h=h};g.fit();return g}
+const clear=g=>{g.clearRect(0,0,g.w,g.h);g.lineJoin='round';g.lineCap='round'};
+const line=(g,p,c,w=2,d)=>{g.beginPath();p.forEach((q,i)=>i&&q?g.lineTo(q[0],q[1]):q&&g.moveTo(q[0],q[1]));g.strokeStyle=c;g.lineWidth=w;g.setLineDash(d||[]);g.stroke();g.setLineDash([])};
+const dot=(g,x,y,r,c)=>{g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill()};
+const text=(g,t,x,y,c=C.white,a='left',s=14,b='')=>{g.font=`${b} ${s}px "Nunito Sans","Avenir Next",sans-serif`;g.textAlign=a;g.fillStyle=c;g.fillText(t,x,y)};
+function arrow(g,x,y,dx,dy,c,w=2.5){const L=Math.hypot(dx,dy);if(L<3)return;const a=Math.atan2(dy,dx),h=Math.min(11,L*.5);line(g,[[x,y],[x+dx*(1-h/L*.7),y+dy*(1-h/L*.7)]],c,w);g.beginPath();g.moveTo(x+dx,y+dy);for(const s of[-.42,.42])g.lineTo(x+dx-h*Math.cos(a+s),y+dy-h*Math.sin(a+s));g.closePath();g.fillStyle=c;g.fill()}
+const nice=r=>{const p=10**Math.floor(Math.log10(r)),m=r/p;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*p};
+/* a graph. s = [{p:[[x,y]..],c,w,d,n}], o = {x0,x1,y0,y1,xl,yl} */
+function plot(g,s,o){clear(g);const L=50,B=34,T=26,R=12,W=g.w-L-R,H=g.h-T-B,X=x=>L+(x-o.x0)/(o.x1-o.x0)*W,Y=y=>T+H-(y-o.y0)/(o.y1-o.y0)*H;
+const tk=(a,b,n)=>{const q=nice((b-a)/n),r=[];for(let v=Math.ceil(a/q-1e-9)*q;v<=b+q*1e-6;v+=q)r.push(Math.abs(v)<q*1e-6?0:v);return r};
+for(const v of tk(o.x0,o.x1,Math.max(3,W/80))){line(g,[[X(v),T],[X(v),T+H]],v===0?'rgba(255,255,255,.45)':C.line,1);text(g,sig(v),X(v),T+H+16,C.mute,'center',13)}
+for(const v of tk(o.y0,o.y1,4)){line(g,[[L,Y(v)],[L+W,Y(v)]],v===0?'rgba(255,255,255,.45)':C.line,1);text(g,sig(v),L-6,Y(v)+4,C.mute,'right',13)}
+text(g,o.xl,L+W,g.h-3,C.white,'right',14);text(g,o.yl,8,16,C.white,'left',14);
+g.save();g.beginPath();g.rect(L,T-2,W+2,H+4);g.clip();for(const q of s)if(q.p.length)line(g,q.p.map(p=>p&&[X(p[0]),Y(p[1])]),q.c,q.w||2.2,q.d);g.restore();
+let x=g.w-R;for(const q of s.slice().reverse())if(q.n){text(g,q.n,x,16,q.c,'right',14,'700');x-=g.measureText(q.n).width+14}return{X,Y}}
+/* RK4 for y' = f(t, y) with y an array */
+const rk4=(f,t,y,h)=>{const a=f(t,y),b=f(t+h/2,y.map((v,i)=>v+h/2*a[i])),c=f(t+h/2,y.map((v,i)=>v+h/2*b[i])),d=f(t+h,y.map((v,i)=>v+h*c[i]));return y.map((v,i)=>v+h/6*(a[i]+2*b[i]+2*c[i]+d[i]))};
+const span=(a,p=.08)=>{let l=Infinity,h=-Infinity;for(const v of a)if(isFinite(v)){if(v<l)l=v;if(v>h)h=v}if(!isFinite(l)||l===h){l=(isFinite(l)?l:0)-1;h=l+2}const d=(h-l)*p;return[l-d,h+d]};
+
+
+const START=`(Cut the gold shape. The bottom edge is done.)
+G90 G20
+M03 S2000
+G00 X0.5 Y0.5 Z0.25
+G01 Z-0.1 F5
+G01 X2.5 Y0.5 F12
+(Add an arc and two lines here)
+
+G00 Z0.25
+M05
+M30`;
+const W=4,H=3,D=.25,ta=$('#code');ta.value=START;const g=canvas('c',.76,'Top view of the plate and the tool path');
+const arcp=(x,y,x1,y1,i,j,cw)=>{const cx=x+i,cy=y+j,r=Math.hypot(i,j),a=Math.atan2(y-cy,x-cx);let b=Math.atan2(y1-cy,x1-cx);if(cw){while(b>=a-1e-9)b-=2*Math.PI}else{while(b<=a+1e-9)b+=2*Math.PI}const n=Math.max(8,Math.ceil(Math.abs(b-a)*20)),p=[];for(let k=0;k<=n;k++){const t=a+(b-a)*k/n;p.push([cx+r*Math.cos(t),cy+r*Math.sin(t)])}return{p,r,off:Math.abs(Math.hypot(x1-cx,y1-cy)-r)}};
+const TG=[[.5,.5],[2.5,.5],...arcp(2.5,.5,2.5,2.5,0,1,false).p,[.5,2.5],[.5,.5]];
+function run(src){let x=0,y=0,z=1,abs=true,mm=1,mode=null,spin=false,F=0,end=false;const seg=[],w=[];const add=(m,l)=>{if(w.length<6)w.push(`Line ${l}: ${m}`)};
+src.split('\n').forEach((raw,li)=>{const L=li+1,s=raw.replace(/\([^)]*\)/g,'').replace(/;.*/,'').toUpperCase().trim();if(!s||end)return;const t=[...s.matchAll(/([A-Z])\s*(-?\d*\.?\d+)/g)].map(m=>[m[1],+m[2]]);const v={};
+if(!t.length){add('I can’t read this line.',L);return}
+for(const[c,n]of t){if(c==='G'){if([0,1,2,3].includes(n))mode=n;else if(n===90)abs=true;else if(n===91)abs=false;else if(n===20)mm=1;else if(n===21)mm=1/25.4;else if(![17,40,49,54,80,94].includes(n))add('G'+n+' is not in this lab.',L)}else if(c==='M'){if(n===3||n===4)spin=true;else if(n===5)spin=false;else if(n===30||n===2)end=true}else v[c]=n}
+if(v.F!=null)F=v.F*mm;if(v.X==null&&v.Y==null&&v.Z==null)return;if(mode==null){add('Pick a move first: G00, G01, G02 or G03.',L);return}
+const q=(c,o)=>v[c]==null?o:abs?v[c]*mm:o+v[c]*mm,X=q('X',x),Y=q('Y',y),Z=q('Z',z);let p=[[x,y],[X,Y]];
+if(mode>1){if(v.I==null&&v.J==null){add('An arc needs I or J.',L);return}const a=arcp(x,y,X,Y,(v.I||0)*mm,(v.J||0)*mm,mode===2);p=a.p;if(a.off>.02)add('The end point is not on this arc. Check I and J.',L)}
+const low=Math.min(z,Z)<-1e-6,inn=p.some(([a,b])=>a>=0&&a<=W&&b>=0&&b<=H),moved=Math.hypot(X-x,Y-y)>1e-6||mode>1;
+if(low&&inn){if(mode===0&&(moved||Z<z)){add('Crash! A rapid move with the tool inside the part.',L)}else if(!spin&&mode!==0)add('Crash! Cutting with the spindle off.',L);else if(mode!==0&&!F)add('This cut needs a feed rate, F.',L)}
+if(Z<-.5)add('Too deep. The plate is 0.5 inch thick.',L);
+seg.push({p,cut:mode!==0&&Z<-1e-6&&z<=1e-6+0?moved:mode!==0&&Z<-1e-6&&moved,rapid:mode===0,L,F});x=X;y=Y;z=Z});
+if(!end)w.push('The program has no M30 at the end.');if(spin)w.push('The spindle is still on. Add M05.');if(z<0)w.push('The tool ends inside the part. Lift it first.');return{seg,w}}
+const dens=p=>{const o=[];for(let i=1;i<p.length;i++){const[a,b]=p[i-1],[c,d]=p[i],n=Math.max(1,Math.ceil(Math.hypot(c-a,d-b)/.04));for(let k=0;k<n;k++)o.push([a+(c-a)*k/n,b+(d-b)*k/n])}if(p.length)o.push(p[p.length-1]);return o};
+const near=(A,B,t)=>A.length?A.filter(a=>B.some(b=>Math.hypot(a[0]-b[0],a[1]-b[1])<t)).length/A.length:0;
+let R=run(ta.value),prog=1,anim=0;
+function draw(){g.fit();clear(g);const m=34,s=Math.min((g.w-m-14)/W,(g.h-m-14)/H),X=x=>m+x*s,Y=y=>g.h-m-y*s;g.fillStyle='#aeb8c6';g.fillRect(X(0),Y(H),W*s,H*s);
+for(let i=0;i<=W;i++){line(g,[[X(i),Y(0)],[X(i),Y(H)]],'rgba(7,19,56,.16)',1);text(g,i,X(i),Y(0)+20,C.mute,'center',14)}for(let i=0;i<=H;i++){line(g,[[X(0),Y(i)],[X(W),Y(i)]],'rgba(7,19,56,.16)',1);text(g,i,X(0)-10,Y(i)+5,C.mute,'right',14)}
+line(g,TG.map(p=>[X(p[0]),Y(p[1])]),'#b98406',3,[8,7]);
+const all=R.seg.flatMap(q=>dens(q.p).map(p=>({p,q}))),n=Math.floor(all.length*prog);let i=0;for(const q of R.seg){const d=dens(q.p),k=Math.min(d.length,n-i);i+=d.length;if(k<2)continue;const pt=d.slice(0,k).map(p=>[X(p[0]),Y(p[1])]);if(q.cut)line(g,pt,'rgba(16,42,110,.78)',D*s);else if(q.rapid)line(g,pt,'#c2371a',1.6,[4,5])}
+if(all.length){const e=all[Math.max(0,Math.min(all.length-1,n-1))].p;dot(g,X(e[0]),Y(e[1]),D*s/2,'rgba(240,180,41,.95)');dot(g,X(e[0]),Y(e[1]),3,'#071338')}}
+function changed(play){R=run(ta.value);const cut=R.seg.filter(q=>q.cut).flatMap(q=>dens(q.p)),T=dens(TG),done=near(T,cut,.05),clean=near(cut,T,.07),ok=done>.985&&clean>.985;let min=0;for(const q of R.seg){let l=0;for(let i=1;i<q.p.length;i++)l+=Math.hypot(q.p[i][0]-q.p[i-1][0],q.p[i][1]-q.p[i-1][1]);min+=l/(q.rapid?200:q.F||1e9)}
+$('#msg').innerHTML=(ok?'<p class="good"><strong>Match! You cut the gold shape.</strong></p>':`<p>${Math.round(done*100)}% of the gold shape is cut.${cut.length&&clean<.95?' Some of your cut is off the line.':''}</p>`)+R.w.map(t=>`<p class="warn">${t}</p>`).join('')+(ok&&!R.w.length?'<p>No crashes. You could run this on a real mill.</p>':'');
+readout({'Moves':R.seg.length,'Cutting time':(min*60).toFixed(0)+' s','Problems found':R.w.length});cancelAnimationFrame(anim);if(play&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const t0=performance.now(),T0=Math.min(6000,600+R.seg.length*650);const f=t=>{prog=Math.min(1,(t-t0)/T0);draw();if(prog<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}else{prog=1;draw()}}
+button('Run',()=>changed(true),1);button('Start over',()=>{ta.value=START;changed()});button('Clear',()=>{ta.value='G90 G20\nM03 S2000\n\nM05\nM30';changed()});ta.oninput=()=>changed();addEventListener('resize',draw);changed();
+let last=0;const fit=()=>{const h=Math.ceil(document.body.getBoundingClientRect().height);if(h!==last&&parent!==window){last=h;parent.postMessage(JSON.stringify({subject:'lti.frameResize',height:h}),'*')}};new ResizeObserver(fit).observe(document.body);
+</script></body></html>
